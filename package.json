@@ -1,0 +1,26 @@
+{
+  "name": "package.json",
+  "version": "1.0.0",
+  "description": "'nodeintro'",
+  "keywords": [
+    "test"
+  ],
+  "homepage": "https://github.com/azerkazimov/node-1-23-7#readme",
+  "bugs": {
+    "url": "https://github.com/azerkazimov/node-1-23-7/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/azerkazimov/node-1-23-7.git"
+  },
+  "license": "UNLICENSED",
+  "author": "azer",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
