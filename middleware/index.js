@@ -5,8 +5,6 @@ const app = express();
 
 const PORT = 3012;
 
-
-
 // app.use(logger);
 // app.use(morgan('combined'))
 // app.use(morgan('common'))
