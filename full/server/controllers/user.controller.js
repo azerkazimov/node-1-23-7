@@ -16,18 +16,35 @@ const getUserHandler = async (req, res) => {
 };
 
 const patchUserHandler = async (req, res) => {
-  const { bio, avatarUrl, sosialLinks } = req.body;
+  try {
+    const { bio, avatarUrl, sosialLinks } = req.body;
 
-  const user = await userModel.findByIdAndUpdate(
-    req.user.userId,
-    { bio, avatarUrl, sosialLinks },
-    { new: true }
-  ).select("-password");
+    const user = await userModel
+      .findByIdAndUpdate(
+        req.user.userId,
+        { bio, avatarUrl, sosialLinks },
+        { new: true }
+      )
+      .select("-password");
 
-  res.send(user)
+    res.send(user);
+  } catch (error) {
+    console.error("Can't update user", error);
+    res.status(500).send("Server error");
+  }
 };
 
+const deleteUserHandler = async (req, res) => {
+  try {
+    await userModel.findByIdAndDelete(req.user.userId);
+    res.send("User deleted");
+  } catch (error) {
+    console.error("Can't delete user", error);
+    res.status(500).send("Server error");
+  }
+};
 module.exports = {
   getUserHandler,
   patchUserHandler,
+  deleteUserHandler,
 };

@@ -7,6 +7,6 @@ const userRouter = require("./user.route");
 const authMiddleware = require("../middleware/auth.middleware");
 
 router.use("/auth", authRouter);
-router.use("/me", authMiddleware, userRouter);
+router.use("/users", authMiddleware, userRouter);
 
 module.exports = router;

@@ -4,12 +4,14 @@ const router = express.Router();
 const {
   getUserHandler,
   patchUserHandler,
+  deleteUserHandler,
 } = require("../controllers/user.controller");
-const muller = require("../config/multer");
+const upload = require("../config/multer");
 
 router
-  .route("/")
+  .route("/me")
   .get(getUserHandler)
-  .patch(muller.single("avatar"), patchUserHandler);
+  .patch(upload.single("avatar"), patchUserHandler)
+  .delete(deleteUserHandler);
 
 module.exports = router;
