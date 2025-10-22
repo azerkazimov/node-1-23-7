@@ -27,11 +27,16 @@ export default function Login() {
       await login(data.email, data.password);
       navigate("/profile");
     } catch (err: unknown) {
-      const errorMessage =
-        err && typeof err === "object" && "response" in err
-          ? (err as { response?: { data?: { message?: string } } }).response
-              ?.data?.message || "Login failed"
-          : "Login failed";
+      console.error('Login error:', err);
+      let errorMessage = "Login failed";
+      
+      if (err && typeof err === "object" && "response" in err) {
+        const response = (err as { response?: { data?: { message?: string } } }).response;
+        errorMessage = response?.data?.message || "Login failed";
+      } else if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+      
       setError(errorMessage);
     } finally {
       setLoading(false);

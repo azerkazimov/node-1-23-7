@@ -1,19 +1,30 @@
-import { authMiddleware } from "@/middleware/auth.middleware";
-import { useEffect } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
+import useAuthStore from "@/store/auth.store";
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
-    const navigate = useNavigate();
-    useEffect(() => {
-        const token = authMiddleware();
-        if (!token) {
-            navigate('/auth/login');
-        }
-    }, [navigate]);
+interface AuthLayoutProps {
+  children?: React.ReactNode;
+}
+
+export default function AuthLayout({ children }: AuthLayoutProps) {
+  const { isAuthenticated, loading } = useAuthStore();
+
+  if (loading) {
     return (
-        <div>
-            <Outlet />
-            {children}
-        </div>
+      <div className="loading-container">
+        <div className="loading-spinner">Loading...</div>
+      </div>
     );
+  }
+
+  // If user is already authenticated, redirect to home
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
+  return (
+    <div className="auth-layout">
+      <Outlet />
+      {children}
+    </div>
+  );
 }

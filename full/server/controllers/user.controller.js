@@ -2,16 +2,18 @@ const userModel = require("../model/user.model");
 
 const getUserHandler = async (req, res) => {
   try {
-    console.log(req.user);
+    console.log('Getting user profile for:', req.user);
 
     const user = await userModel.findById(req.user.userId).select("-password");
 
-    if (!user) res.status(404).send("User not found");
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
 
-    res.json(user);
+    res.json({ data: user });
   } catch (error) {
     console.error("Can't find user", error);
-    res.status(500).send("Server error");
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -27,20 +29,20 @@ const patchUserHandler = async (req, res) => {
       )
       .select("-password");
 
-    res.send(user);
+    res.json({ data: user });
   } catch (error) {
     console.error("Can't update user", error);
-    res.status(500).send("Server error");
+    res.status(500).json({ message: "Server error" });
   }
 };
 
 const deleteUserHandler = async (req, res) => {
   try {
     await userModel.findByIdAndDelete(req.user.userId);
-    res.send("User deleted");
+    res.json({ message: "User deleted" });
   } catch (error) {
     console.error("Can't delete user", error);
-    res.status(500).send("Server error");
+    res.status(500).json({ message: "Server error" });
   }
 };
 module.exports = {

@@ -3,37 +3,53 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const postRegisterHandler = async (req, res) => {
-  const { username, password, email } = req.body;
+  try {
+    const { username, password, email } = req.body;
 
-  const hashedPassword = await bcrypt.hash(password, 10);
+    // Check if user already exists
+    const existingUser = await UserModel.findOne({ email });
+    if (existingUser) {
+      return res.status(400).json({ message: "User already exists" });
+    }
 
-  const newUser = await new UserModel({
-    username,
-    password: hashedPassword,
-    email,
-  });
-  await newUser.save();
-  console.log(`User register ${username}, hashed password: ${hashedPassword}`);
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-  res.status(201).send("User registered");
+    const newUser = new UserModel({
+      username,
+      password: hashedPassword,
+      email,
+    });
+    await newUser.save();
+    console.log(`User register ${username}, hashed password: ${hashedPassword}`);
+
+    res.status(201).json({ message: "User registered successfully" });
+  } catch (error) {
+    console.error('Registration error:', error);
+    res.status(500).json({ message: "Registration failed" });
+  }
 };
 
 const postLoginHandler = async (req, res) => {
-  const { email, password } = req.body;
+  try {
+    const { email, password } = req.body;
 
-  const user = await UserModel.findOne({ email });
+    const user = await UserModel.findOne({ email });
 
-  if (!user) res.status(400).send("Invalid credential");
+    if (!user) return res.status(400).json({ message: "Invalid credentials" });
 
-  const isPasswordValid = await bcrypt.compare(password, user.password);
+    const isPasswordValid = await bcrypt.compare(password, user.password);
 
-  if (!isPasswordValid) res.status(400).send("Invalid credential");
+    if (!isPasswordValid) return res.status(400).json({ message: "Invalid credentials" });
 
-  const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
-    expiresIn: "1h",
-  });
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "1h",
+    });
 
-  res.json({token})
+    res.json({ token });
+  } catch (error) {
+    console.error('Login error:', error);
+    res.status(500).json({ message: "Login failed" });
+  }
 };
 
 module.exports = {

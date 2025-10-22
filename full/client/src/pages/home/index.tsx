@@ -1,9 +1,16 @@
 import { Link } from "react-router-dom";
 import useAuthStore from "@/store/auth.store";
 
-
 export default function Home() {
-  const { isAuthenticated, user } = useAuthStore();
+  const { isAuthenticated, user, loading } = useAuthStore();
+
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="home-container">

@@ -33,7 +33,7 @@ export const authAPI = {
       email,
       password,
     });
-    return response.data;
+    return response.data; // Server returns {token} directly
   },
 };
 

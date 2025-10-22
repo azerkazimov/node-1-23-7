@@ -3,10 +3,11 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { profileSchema, type ProfileSchema } from "./profile.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function Profile() {
   const { user, logout, updateProfile, deleteProfile } = useAuthStore();
+  const navigate = useNavigate();
   const [isEditing, setIsEditing] = useState(false);
 
   const [loading, setLoading] = useState(false);
@@ -39,7 +40,7 @@ export default function Profile() {
     setLoading(true);
     try {
       await deleteProfile();
-      // User will be redirected to home page after deletion
+      navigate('/');
     } catch (err: unknown) {
       const errorMessage =
         err && typeof err === "object" && "response" in err
@@ -55,6 +56,7 @@ export default function Profile() {
 
   const handleLogout = () => {
     logout();
+    navigate('/');
   };
 
   return (
@@ -68,11 +70,9 @@ export default function Profile() {
               <button onClick={() => setIsEditing(true)} className="edit-btn">
                 Edit Profile
               </button>
-              <Link to="/auth/login">
-                <button onClick={handleLogout} className="logout-btn">
-                  Logout
-                </button>
-              </Link>
+              <button onClick={handleLogout} className="logout-btn">
+                Logout
+              </button>
             </>
           ) : (
             <button onClick={() => setIsEditing(false)} className="cancel-btn">

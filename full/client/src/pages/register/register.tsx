@@ -35,9 +35,16 @@ export default function Register() {
       await registerUser(data.username, data.email, data.password);
       navigate('/profile');
     } catch (err: unknown) {
-      const errorMessage = err && typeof err === 'object' && 'response' in err 
-        ? (err as { response?: { data?: { message?: string } } }).response?.data?.message || 'Registration failed'
-        : 'Registration failed';
+      console.error('Registration error:', err);
+      let errorMessage = "Registration failed";
+      
+      if (err && typeof err === "object" && "response" in err) {
+        const response = (err as { response?: { data?: { message?: string } } }).response;
+        errorMessage = response?.data?.message || "Registration failed";
+      } else if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+      
       setError(errorMessage);
     } finally {
       setLoading(false);
@@ -105,7 +112,7 @@ export default function Register() {
         </form>
 
         <p className="auth-link">
-          Already have an account? <Link to="/login">Login here</Link>
+          Already have an account? <Link to="/auth/login">Login here</Link>
         </p>
       </div>
     </div>

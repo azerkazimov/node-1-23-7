@@ -1,9 +1,11 @@
 import AuthLayout from "@/components/auth.layout";
+import ProtectedRoute from "@/components/protected.layout";
 import Home from "@/pages/home";
 import Login from "@/pages/login/login";
+import ProductPage from "@/pages/products/product-page";
+import Products from "@/pages/products/products";
 import Profile from "@/pages/profile/profile";
 import Register from "@/pages/register/register";
-import { Outlet } from "react-router-dom";
 
 export const Routes = [
     {
@@ -11,21 +13,33 @@ export const Routes = [
         element: <Home />,
     },
     {
-        path: "/auth/register",
-        element: <Register />,
+        path: "/products",
+        element: <Products />,
     },
     {
-        path: "/profile",
-        element: <Profile />,
+        path: "/products/:id",
+        element: <ProductPage />,
     },
     {
         path: "/auth",
-        element: <AuthLayout><Outlet /></AuthLayout>,
+        element: <AuthLayout />,
         children: [
             {
-                path: "/auth/login",
+                path: "login",
                 element: <Login />,
+            },
+            {
+                path: "register",
+                element: <Register />,
             }
         ],
+    },
+    {
+        path: "/profile",
+        element: (
+            <ProtectedRoute>
+                <Profile />
+            </ProtectedRoute>
+        ),
     },
 ]
