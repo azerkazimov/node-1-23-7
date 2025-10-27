@@ -45,14 +45,46 @@ const postLoginHandler = async (req, res) => {
       expiresIn: "1h",
     });
 
-    res.json({ token });
+    res.json({ 
+      token,
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        role: user.role
+      }
+    });
   } catch (error) {
     console.error('Login error:', error);
     res.status(500).json({ message: "Login failed" });
   }
 };
 
+// Initialize super admin if it doesn't exist
+const initializeSuperAdmin = async () => {
+  try {
+    const existingSuperAdmin = await UserModel.findOne({ role: 'super_admin' });
+    if (!existingSuperAdmin) {
+      const superAdminData = {
+        username: "superadmin",
+        email: "superadmin@example.com",
+        password: await bcrypt.hash("SuperAdmin123!", 10),
+        role: "super_admin",
+        bio: "System Super Administrator",
+      };
+
+      const superAdmin = new UserModel(superAdminData);
+      await superAdmin.save();
+      console.log("Super admin created with email: superadmin@example.com");
+      console.log("Default password: SuperAdmin123! (Please change after first login)");
+    }
+  } catch (error) {
+    console.error("Error initializing super admin:", error);
+  }
+};
+
 module.exports = {
   postRegisterHandler,
   postLoginHandler,
+  initializeSuperAdmin,
 };

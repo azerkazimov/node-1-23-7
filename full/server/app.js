@@ -3,12 +3,19 @@ const morgan = require("morgan");
 const cors = require('cors')
 const router = require("./routes")
 const db = require("./config/db")
+const { initializeSuperAdmin } = require("./controllers/auth.controller");
 
 const app = express();
 
 const PORT = 5009;
 
-db()
+// Initialize database and super admin
+const initializeApp = async () => {
+  await db();
+  await initializeSuperAdmin();
+};
+
+initializeApp();
 
 app.use(morgan("tiny")); // get, post, put, patch, delete
 

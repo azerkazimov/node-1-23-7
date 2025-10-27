@@ -1,7 +1,10 @@
+export type UserRole = 'client' | 'admin' | 'super_admin';
+
 export interface User {
     _id: string;
     username: string;
     email: string;
+    role: UserRole;
     bio?: string;
     sosialLinks?: {
         facebook?: string;

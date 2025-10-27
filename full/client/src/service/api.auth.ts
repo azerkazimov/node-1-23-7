@@ -52,6 +52,16 @@ export const userAPI = {
     const response = await api.delete('/users/me');
     return response.data;
   },
+
+  getAllUsers: async () => {
+    const response = await api.get('/users/all');
+    return response.data;
+  },
+
+  changeUserRole: async (userId: string, newRole: 'client' | 'admin') => {
+    const response = await api.patch('/users/role', { userId, newRole });
+    return response.data;
+  },
 };
 
 export default api;
